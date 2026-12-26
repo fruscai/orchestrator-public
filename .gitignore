@@ -1,14 +1,19 @@
-__pycache__/
-*.pyc
 .DS_Store
+Thumbs.db
 
-# built from every project's routing.jsonl by collect.py, never authored by hand
+.env
+.env.*
+!.env.example
+*.local.pem
+*.local.key
+
+*.log
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 training.jsonl
-
-# Private working data and operational evidence
 /routing.jsonl
 /.release-local/
-/.env
-/.env.local
-
-/COMMS.md

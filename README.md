@@ -4,9 +4,6 @@ Runs build, read-only review and disposition rounds between two command-line age
 down every exchange. One agent builds, the other attacks what it built, and the argument is the
 record.
 
-`Claude_Projects` holds this repository and every project made from it. It is a folder, not a
-repository of its own.
-
 - `orchestrator.py` runs the rounds
 - `routelog.py` writes the dispatch log, and is the only supported writer
 - `collect.py` reads every project's log into `training.jsonl`
@@ -225,4 +222,14 @@ looks like data, and it cannot be reconstructed later.
 
 ```sh
 python3 -m unittest discover -s tests -v
+```
+
+## Contributing
+
+Use temporary project directories for routing tests. When changing how a question is answered, check both the selected question and the next unanswered one. Share a fictional example rather than a real routing log.
+
+From the repository root, run the following check in a POSIX shell.
+
+```sh
+python3 -B -m unittest discover -s tests
 ```
