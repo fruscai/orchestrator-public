@@ -20,10 +20,24 @@ The commands are trusted local programs. They inherit the current environment an
 permissions. The coordinator controls round count, per-turn time and communication order. It does
 not isolate untrusted programs.
 
+## Quick start for a fresh checkout
+
+Use a POSIX environment (macOS is the original workflow), Python 3, Git, and the agent CLIs you actually intend to invoke, installed and authorized under your own account. This checkout is source-only. The coordinator uses Python standard-library modules; agent executables and their account access are not bundled.
+
+```sh
+git clone https://github.com/fruscai/orchestrator-public.git
+cd orchestrator-public
+python3 orchestrator.py --help
+python3 -B -m unittest discover -s tests -v
+```
+
+The above is the local CLI/test entry point, not a live two-agent round. The commands have not been executed in this documentation review. Do not run a real round until both agent commands, permissions, working directory and writable routing-log destination have been reviewed.
+
 ## Starting a project
 
-1. Double-click `newproject.command`. A Terminal window opens. No security warning, the file was
-   written locally.
+The convenience launcher is macOS/zsh-specific and assumes the coordinator checkout is at `~/Desktop/Claude_Projects/orchestrator`. It also creates a new project and can copy existing Claude memory files into its per-directory memory folder. Read `newproject.command` before running it. If you do not want these changes, use the coordinator directly from a dedicated project directory instead.
+
+1. Double-click `newproject.command`. A Terminal window opens if the operating system permits the launcher. Review any security warning; do not bypass it.
 2. Type a name and press return. Letters, numbers, dot, dash and underscore only. It refuses
    anything else rather than making a nested folder.
 3. Press return again to put it in `Claude_Projects`, or type a different path first.
@@ -50,8 +64,10 @@ are in place, which you can confirm with `git check-ignore -v CLAUDE.md`.
 
 ## Running a round
 
+Replace `/absolute/path/to/orchestrator-public` with your actual checkout. Run this from the project directory after reviewing the placeholder builder and reviewer commands and their permissions.
+
 ```sh
-python3 ~/Desktop/Claude_Projects/orchestrator/orchestrator.py "what to do" \
+python3 /absolute/path/to/orchestrator-public/orchestrator.py "what to do" \
   --agent-a '<builder command>' \
   --agent-b '<read-only reviewer command>' \
   --builder a \
