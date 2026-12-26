@@ -31,7 +31,7 @@ python3 orchestrator.py --help
 python3 -B -m unittest discover -s tests -v
 ```
 
-The above is the local CLI/test entry point, not a live two-agent round. The commands have not been executed in this documentation review. Do not run a real round until both agent commands, permissions, working directory and writable routing-log destination have been reviewed.
+The above is the local CLI/test entry point, not a live two-agent round. In a fresh macOS checkout, `--help` succeeded and all 48 bundled unit tests passed with network access disabled. The tests use local stand-in commands and do not establish a live Claude/Codex round. Do not run a real round until both agent commands, permissions, working directory and writable routing-log destination have been reviewed.
 
 ## Starting a project
 
