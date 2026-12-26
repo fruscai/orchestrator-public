@@ -1,5 +1,7 @@
 # Orchestrator
 
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Source history](https://github.com/fruscai/orchestrator-public/commits/main/)
+
 Runs build, read-only review and disposition rounds between two command-line agents, and writes
 down every exchange. One agent builds, the other attacks what it built, and the argument is the
 record.
@@ -34,20 +36,9 @@ The above is the local CLI/test entry point, not a live two-agent round. In a fr
 
 The convenience launcher is macOS/zsh-specific and assumes the coordinator checkout is at `~/Desktop/Claude_Projects/orchestrator`. It also creates a new project and can copy existing Claude memory files into its per-directory memory folder. Read `newproject.command` before running it. If you do not want these changes, use the coordinator directly from a dedicated project directory instead.
 
-1. Double-click `newproject.command`. A Terminal window opens if the operating system permits the launcher. Review any security warning; do not bypass it.
-2. Type a name and press return. Letters, numbers, dot, dash and underscore only. It refuses
-   anything else rather than making a nested folder.
-3. Press return again to put it in `Claude_Projects`, or type a different path first.
-4. Read what it printed, then press return to close the window.
-5. Start a session in the new folder and open with:
+The direct command below does not require creating a project with the launcher. Use an empty working directory and inspect each command before running it.
 
-       New project: <what it is, a sentence or two>. Run the two-agent loop from memory.
-       Write the brief first and show it to me before building anything.
-
-6. Correct the brief, or approve it. Nothing gets built until you do.
-7. Say "run a round" when you want the work attacked.
-
-### What the script made
+### Files created by the optional launcher
 
     BRIEF.md      the task and the two roles, blanks for you to fill
     COMMS.md      every exchange, oldest first
@@ -133,9 +124,6 @@ number, or writes nothing. A turn that reports nothing is recorded as null, neve
 claude count is every token the turn moved, generated and cached alike, because the cache read is
 the figure that grows with thread length.
 
-Measured on the same one-word prompt, 08-31-2026 and 11-05-2026: codex 8,051 reviewing and 8,075
-building, claude 36,019 building and 10,193 reviewing. The claude build figure is the one to watch.
-
 Timeout and interruption terminate the active agent process group. A descendant that creates a
 separate process group is outside that boundary, but it cannot keep the coordinator waiting on the
 original output pipes.
@@ -150,7 +138,7 @@ would rest on an answer nobody gave.
 Answer before the next round:
 
 ```sh
-python3 ../orchestrator/answer.py --comms COMMS.md "yes, an empty file is an error"
+python3 /absolute/path/to/orchestrator-public/answer.py --comms COMMS.md "yes, an empty file is an error"
 ```
 
 The answers are appended as their own block, `answers to round N`, so what was asked stays exactly
@@ -204,10 +192,7 @@ The reason is cost. A conversation is re-read in full on every turn, so a thread
 long costs roughly four times as much across its life. Nothing can be compressed away after the
 fact. The only lever is stopping.
 
-Before stopping, write the handoff: `COMMS.md` for the argument, `LOG.md` for what happened,
-`DECISIONS.md` for why. The test is whether a fresh session can pick the work up from those files
-without being told anything. If it cannot, something that mattered lived only in the conversation,
-and that is the gap to fix in the files rather than a reason to keep the thread open.
+Keep the communication file private. If another reviewer needs a reproduction, replace the task and both replies with fictional examples.
 
 ## Two things that will bite you
 
@@ -224,12 +209,16 @@ looks like data, and it cannot be reconstructed later.
 python3 -m unittest discover -s tests -v
 ```
 
-## Contributing
+## Tracing an unanswered question
 
-Use temporary project directories for routing tests. When changing how a question is answered, check both the selected question and the next unanswered one. Share a fictional example rather than a real routing log.
+For an unanswered question, follow the communication file through [answer.py](answer.py) and [orchestrator.py](orchestrator.py). For a missing dispatch, start with [routelog.py](routelog.py) and compare the event with [the routing contract](ROUTING.md).
 
-From the repository root, run the following check in a POSIX shell.
+Run `python3 -B orchestrator.py --help` to see the builder and agent options without launching a round. Run the tests in the contributor guide before configuring any external commands.
 
-```sh
-python3 -B -m unittest discover -s tests
-```
+**Troubleshooting.** If an answer appears to be missing, check which project directory and communication file were passed to the answer command. Confirm that the question is still open before starting a new round. A routing entry alone does not establish that an answer was recorded.
+
+## Source status
+
+**December 26, 2026.** The command help and 48 local tests passed. A live round requires separately configured executables and permissions.
+
+No GitHub release was published as of this check. See [release notes](RELEASE_NOTES.md) for the project history.
